@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portofolio - Fadhi Ahmad Kurnia</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+background:linear-gradient(135deg,#0f172a,#1e293b);
+color:white;
+overflow-x:hidden;
+}
+
+/* HEADER */
+header{
+text-align:center;
+padding:80px 20px 50px;
+background:linear-gradient(135deg,rgba(59,130,246,0.15),rgba(30,64,175,0.15));
+}
+
+.profile-img{
+width:170px;
+height:170px;
+border-radius:50%;
+object-fit:cover;
+border:4px solid #3b82f6;
+margin-bottom:20px;
+box-shadow:0 0 25px rgba(59,130,246,0.5);
+transition:0.3s;
+}
+
+.profile-img:hover{
+transform:scale(1.05);
+}
+
+header h1{
+font-size:32px;
+font-weight:700;
+color:#3b82f6;
+}
+
+header p{
+color:#cbd5e1;
+margin-top:8px;
+}
+
+/* SOCIAL */
+.social-links{
+margin-top:25px;
+}
+
+.social-links a{
+display:inline-block;
+text-decoration:none;
+color:white;
+background:#2563eb;
+padding:10px 22px;
+border-radius:30px;
+margin:6px;
+font-size:13px;
+transition:0.3s;
+}
+
+.social-links a:hover{
+background:#1d4ed8;
+transform:translateY(-3px);
+}
+
+/* TABS */
+.tabs{
+display:flex;
+justify-content:center;
+gap:30px;
+margin-top:35px;
+flex-wrap:wrap;
+}
+
+.tab-button{
+background:none;
+border:none;
+color:#94a3b8;
+font-size:15px;
+cursor:pointer;
+padding-bottom:6px;
+transition:0.3s;
+}
+
+.tab-button:hover{
+color:#3b82f6;
+}
+
+.tab-button.active{
+color:white;
+border-bottom:2px solid #3b82f6;
+}
+
+/* SLIDER */
+.slider-container{
+overflow:hidden;
+margin-top:50px;
+}
+
+.content-wrapper{
+display:flex;
+transition:transform 0.6s ease;
+}
+
+.section{
+min-width:100%;
+padding:60px 12%;
+}
+
+/* CARD */
+.card{
+background:rgba(255,255,255,0.05);
+backdrop-filter:blur(12px);
+padding:45px;
+border-radius:20px;
+box-shadow:0 15px 40px rgba(0,0,0,0.4);
+transition:0.3s;
+}
+
+.card:hover{
+transform:translateY(-5px);
+}
+
+.card h2{
+margin-bottom:25px;
+font-size:26px;
+color:#3b82f6;
+}
+
+/* TIMELINE */
+.timeline{
+border-left:2px solid #3b82f6;
+padding-left:35px;
+}
+
+.timeline-item{
+margin-bottom:45px;
+position:relative;
+}
+
+.timeline-item::before{
+content:"";
+position:absolute;
+left:-11px;
+top:6px;
+width:14px;
+height:14px;
+background:#3b82f6;
+border-radius:50%;
+}
+
+.org-name{
+font-weight:600;
+font-size:17px;
+color:#60a5fa;
+}
+
+.position{
+color:#cbd5e1;
+margin-top:4px;
+font-size:15px;
+}
+
+.timeline-item p{
+color:#cbd5e1;
+margin-top:10px;
+}
+
+/* LIST */
+.proker-list li{
+list-style:none;
+margin-bottom:10px;
+position:relative;
+padding-left:20px;
+color:#cbd5e1;
+}
+
+.proker-list li::before{
+content:"▸";
+position:absolute;
+left:0;
+color:#3b82f6;
+}
+
+/* SKILLS */
+.skills span{
+display:inline-block;
+background:#1d4ed8;
+padding:8px 16px;
+border-radius:20px;
+margin:6px;
+font-size:13px;
+transition:0.3s;
+}
+
+.skills span:hover{
+background:#2563eb;
+}
+
+.skill-group{
+margin-bottom:25px;
+}
+
+.skill-group h3{
+margin-bottom:15px;
+color:#cbd5e1;
+}
+
+/* CERT */
+.cert-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+gap:25px;
+margin-top:20px;
+}
+
+.cert-card{
+background:rgba(255,255,255,0.06);
+padding:15px;
+border-radius:15px;
+text-align:center;
+cursor:pointer;
+transition:0.3s;
+}
+
+.cert-card:hover{
+background:rgba(59,130,246,0.2);
+transform:scale(1.05);
+}
+
+.cert-card img{
+width:100%;
+border-radius:10px;
+}
+
+.cert-card p{
+margin-top:8px;
+font-size:14px;
+color:#e2e8f0;
+}
+
+/* POPUP */
+.popup-container{
+display:none;
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.85);
+justify-content:center;
+align-items:center;
+padding:20px;
+}
+
+.popup-container img{
+max-width:90%;
+max-height:90%;
+border-radius:20px;
+box-shadow:0 0 40px rgba(59,130,246,0.6);
+}
+
+/* FOOTER */
+footer{
+text-align:center;
+padding:30px;
+color:#94a3b8;
+background:rgba(0,0,0,0.3);
+margin-top:50px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<img src="fadhi.jpeg" class="profile-img">
+<h1>Fadhi Ahmad Kurnia</h1>
+<p>Mahasiswa Sistem Informasi | Universitas Komputer Indonesia</p>
+
+<div class="social-links">
+<a href="https://www.linkedin.com/in/fadhi-ahmad-a420742ab/">LinkedIn</a>
+<a href="https://instagram.com/fadhi31.06">Instagram</a>
+<a href="https://tiktok.com/@fadhi3106">TikTok</a>
+</div>
+</header>
+
+<div class="tabs">
+<button class="tab-button active" onclick="slideTo(0)">Profil</button>
+<button class="tab-button" onclick="slideTo(1)">Organisasi</button>
+<button class="tab-button" onclick="slideTo(2)">Pengalaman</button>
+<button class="tab-button" onclick="slideTo(3)">Keahlian</button>
+<button class="tab-button" onclick="slideTo(4)">Sertifikasi</button>
+</div>
+
+<div class="slider-container">
+<div class="content-wrapper" id="slider">
+
+<!-- PROFIL -->
+<div class="section">
+<div class="card">
+<h2>Tentang Saya</h2>
+<p>Saya merupakan lulusan SMKN 4 Padalarang jurusan Teknik Komputer dan Jaringan, dan saat ini sedang menempuh pendidikan di Universitas Komputer Indonesia dengan program studi Sistem Informasi. Saya memiliki minat yang kuat dalam bidang teknologi, khususnya jaringan komputer, manajemen sistem informasi, serta pengembangan teknologi berbasis IT. Selain itu, saya adalah mahasiswa yang aktif dalam organisasi dan memiliki pengalaman dalam kepemimpinan serta koordinasi berbagai kegiatan dan acara.</p>
+</div>
+</div>
+
+<!-- ORGANISASI -->
+<div class="section">
+<div class="card">
+<h2>Pengalaman Organisasi</h2>
+<div class="timeline">
+
+<div class="timeline-item">
+<div class="org-name">Himpunan Mahasiswa Sistem Informasi UNIKOM</div>
+<div class="position">Anggota Divisi Minat Bakat dan Kompetisi (29 Feb 2025 – 06 Des 2025)</div>
+<p>Berperan dalam seluruh program kerja divisi.</p>
+<ul class="proker-list">
+<li>Syukuran HIMA SI-Sekbid Acara</li>
+<li>SIMI Cup-Sekbid Acara</li>
+<li>Pengabdian Kepada Masyarakat-Sekbid Acara</li>
+<li>Orientasi Pengenalan Jurusan-Sekbid Acara</li>
+<li>Open Recruitment HIMA SI-Sekbid Acara</li>
+<li>Latihan Dasar Kepemimpinan-Sekbid Acara</li>
+</ul>
+</div>
+
+<div class="timeline-item">
+<div class="org-name">Himpunan Mahasiswa Sistem Informasi UNIKOM</div>
+<div class="position">Ketua Divisi Minat Bakat dan Kompetisi (06 Des 2025 – Sekarang)</div>
+<p>Memimpin dan mengkoordinasikan seluruh program kerja divisi.</p>
+<ul class="proker-list">
+<li>Mengatur timeline & konsep acara</li>
+<li>Mengkoordinasikan anggota divisi</li>
+<li>Menjalin komunikasi dengan pihak eksternal</li>
+</ul>
+</div>
+
+</div>
+</div>
+</div>
+
+<!-- PENGALAMAN -->
+<div class="section">
+<div class="card">
+<h2>Pengalaman</h2>
+<div class="timeline">
+
+<div class="timeline-item">
+<h3>Magang PLN ICON+ (03 Juni - 29 Des 2024)</h3>
+<p>Mengecek stock barang, dan menginput data barang yang keluar ataupun masuk menggunakan ICRM.</p>
+</div>
+
+<div class="timeline-item">
+<h3>Freelance Jaringan (2024)</h3>
+<p>Membangun struktur jaringan baik di sekolah, rumah ataupun perkantoran.</p>
+</div>
+
+</div>
+</div>
+</div>
+
+<!-- KEAHLIAN -->
+<div class="section">
+<div class="card skills">
+<h2>Keahlian</h2>
+
+<div class="skill-group">
+<h3>Hard Skill</h3>
+<span>Lan Switching</span>
+<span>Routing Protocols</span>
+<span>Networking</span>
+<span>Microsoft Office</span>
+<span>Instalation</span>
+</div>
+
+<div class="skill-group">
+<h3>Soft Skill</h3>
+<span>Leadership</span>
+<span>Event Management</span>
+<span>Public Speaking</span>
+<span>Problem Solving</span>
+</div>
+
+</div>
+</div>
+
+<!-- SERTIFIKASI -->
+<div class="section">
+<div class="card">
+<h2>Sertifikasi</h2>
+<div class="cert-grid">
+
+<div class="cert-card" onclick="openPopup('BNSP FADHI.png')">
+<img src="BNSP FADHI.png">
+<p>BNSP – Junior Network Administrator</p>
+</div>
+
+<div class="cert-card" onclick="openPopup('ITN.png')">
+<img src="ITN.png">
+<p>CISCO - Introduction to Networks</p>
+</div>
+
+<div class="cert-card" onclick="openPopup('SRWE.png')">
+<img src="SRWE.png">
+<p>CISCO - Switching, Routing, and Wireless Essentials</p>
+</div>
+
+<div class="cert-card" onclick="openPopup('ENSA.png')">
+<img src="ENSA.png">
+<p>CISCO - Enterprise Networking, Security, and Automation</p>
+</div>
+
+<div class="cert-card" onclick="openPopup('CYBER.png')">
+<img src="CYBER.png">
+<p>CISCO - Cybersecurity Essentials</p>
+</div>
+
+</div>
+</div>
+</div>
+
+</div>
+</div>
+
+<div class="popup-container" id="popup" onclick="closePopup()">
+<img id="popup-img">
+</div>
+
+<footer>
+© 2026 Fadhi Ahmad Kurnia
+</footer>
+
+<script>
+function slideTo(index){
+const slider = document.getElementById("slider");
+slider.style.transform = "translateX(-" + (index * 100) + "%)";
+const buttons = document.querySelectorAll(".tab-button");
+buttons.forEach(btn => btn.classList.remove("active"));
+buttons[index].classList.add("active");
+}
+
+function openPopup(src){
+document.getElementById("popup-img").src = src;
+document.getElementById("popup").style.display = "flex";
+}
+
+function closePopup(){
+document.getElementById("popup").style.display = "none";
+}
+</script>
+
+</body>
+</html>
